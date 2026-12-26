@@ -1,3 +1,4 @@
+import os
 import requests
 import json
 import base64
@@ -40,8 +41,8 @@ def analyze_email(email_text):
 # Create a Jira ticket if a phishing email is detected
 def create_jira_ticket(email_subject, email_body, email_from):
     jira_url = "https://rajankitma.atlassian.net/rest/api/3/issue"
-    api_token = "ATATT3xFfGF0_yJEwH7on67wteagRSENnOiutek_gToSw0ISYBqLkTB4YHtmmjq49GSPFjvXa5-pT5S2hpKM8-4e-pBH1395XiouMLefry55HniMYQbDAWg_Y0gDn1xmuFeffYqaZsPUSI5kxLbuts_kzZgjKQ2k2Tq3nXNRz_1Om2tWXllJtgE"
-    email = "rajankitma@gmail.com"
+    api_token = os.environ["JIRA_API_TOKEN"]
+    email = os.environ.get("JIRA_EMAIL", "rajankitma@gmail.com")
 
     auth = f"{email}:{api_token}"
     auth_header = base64.b64encode(auth.encode("utf-8")).decode("utf-8")
@@ -121,7 +122,7 @@ def take_action(mail, email_id, prediction, email_body, email_subject, email_fro
 def send_alert_email(email_body, email_subject, email_from):
     alert_email = "rajankitma07@gmail.com"
     sender_email = "rajankitma51@gmail.com"
-    sender_password = "spbbkirhzprqdtum"
+    sender_password = os.environ["SMTP_PASSWORD"]
     smtp_server = "smtp.gmail.com"
     smtp_port = 587
 
@@ -178,8 +179,8 @@ def process_email(mail, email_id):
 
 # Fetch emails from the inbox
 def fetch_emails():
-    username = 'rajankitma51@gmail.com'
-    password = 'spbbkirhzprqdtum'
+    username = os.environ.get("IMAP_USERNAME", "rajankitma51@gmail.com")
+    password = os.environ["IMAP_PASSWORD"]
     imap_url = 'imap.gmail.com'
 
     mail = imaplib.IMAP4_SSL(imap_url)

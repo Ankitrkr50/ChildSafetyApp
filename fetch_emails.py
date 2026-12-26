@@ -1,3 +1,4 @@
+import os
 import imaplib
 import email
 from email.header import decode_header
@@ -5,8 +6,8 @@ from playbook.playbook import analyze_email, take_action
 import requests
 
 def fetch_emails():
-    username = 'rajankitma51@gmail.com'
-    password = 'spbbkirhzprqdtum'
+    username = os.environ.get("IMAP_USERNAME", "rajankitma51@gmail.com")
+    password = os.environ["IMAP_PASSWORD"]
     imap_url = 'imap.gmail.com'
     
     mail = imaplib.IMAP4_SSL(imap_url)
